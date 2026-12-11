@@ -1,0 +1,308 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account and PII profile scoped to owner and admins",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["farmer", "buyer"] },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "state": { "type": "string" },
+        "district": { "type": "string" },
+        "town": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "farmOrCompanyName": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "verificationRequested": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "role", "district", "town", "verified", "suspended", "verificationRequested", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public non-PII marketplace profile for sellers and buyers",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["farmer", "buyer"] },
+        "state": { "type": "string" },
+        "district": { "type": "string" },
+        "town": { "type": "string" },
+        "farmOrCompanyName": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "role", "district", "town", "verified", "suspended", "createdAt", "updatedAt"]
+    },
+    "CropListing": {
+      "title": "CropListing",
+      "description": "Seller crop marketplace listing",
+      "type": "object",
+      "properties": {
+        "farmerId": { "type": "string" },
+        "farmerName": { "type": "string" },
+        "farmerVerified": { "type": "boolean" },
+        "cropName": { "type": "string" },
+        "variety": { "type": "string" },
+        "category": { "type": "string" },
+        "quantity": { "type": "number" },
+        "quantityUnit": { "type": "string", "enum": ["kg", "quintals", "tonnes"] },
+        "pricePerUnit": { "type": "number" },
+        "priceUnit": { "type": "string", "enum": ["kg", "quintal"] },
+        "qualityGrade": { "type": "string" },
+        "harvestDate": { "type": "string" },
+        "availableFrom": { "type": "string" },
+        "district": { "type": "string" },
+        "town": { "type": "string" },
+        "description": { "type": "string" },
+        "transportAvailable": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Available", "Reserved", "Sold"] },
+        "visibility": { "type": "string", "enum": ["marketplace", "hidden"] },
+        "imageTokens": { "type": "array" },
+        "sampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmerId", "farmerName", "farmerVerified", "cropName", "variety", "category", "quantity", "quantityUnit", "pricePerUnit", "priceUnit", "qualityGrade", "harvestDate", "availableFrom", "district", "town", "description", "transportAvailable", "status", "visibility", "imageTokens", "sampleData", "createdAt", "updatedAt"]
+    },
+    "BuyerRequirement": {
+      "title": "BuyerRequirement",
+      "description": "Buyer crop demand post used for smart matching and nearby buyer discovery",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "cropName": { "type": "string" },
+        "category": { "type": "string" },
+        "requiredQuantity": { "type": "number" },
+        "quantityUnit": { "type": "string", "enum": ["kg", "quintals", "tonnes"] },
+        "maxPricePerUnit": { "type": "number" },
+        "priceUnit": { "type": "string", "enum": ["kg", "quintal"] },
+        "preferredGrade": { "type": "string" },
+        "district": { "type": "string" },
+        "town": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["Open", "Fulfilled", "Closed"] },
+        "visibility": { "type": "string", "enum": ["marketplace", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "buyerName", "cropName", "category", "requiredQuantity", "quantityUnit", "maxPricePerUnit", "priceUnit", "preferredGrade", "district", "town", "notes", "status", "visibility", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Buyer enquiry to seller with seller-gated phone contact sharing",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string" },
+        "cropName": { "type": "string" },
+        "farmerId": { "type": "string" },
+        "farmerName": { "type": "string" },
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "requestedQuantity": { "type": "number" },
+        "quantityUnit": { "type": "string" },
+        "offeredPrice": { "type": "number" },
+        "priceUnit": { "type": "string" },
+        "message": { "type": "string" },
+        "buyerContactNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "farmerContactPhone": { "type": "string" },
+        "farmerReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "cropName", "farmerId", "farmerName", "buyerId", "buyerName", "requestedQuantity", "quantityUnit", "offeredPrice", "priceUnit", "message", "status", "createdAt", "updatedAt"]
+    },
+    "SavedListing": {
+      "title": "SavedListing",
+      "description": "Saved crop bookmark under user private subcollection",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "listingId": { "type": "string" },
+        "cropName": { "type": "string" },
+        "district": { "type": "string" },
+        "pricePerUnit": { "type": "number" },
+        "priceUnit": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "listingId", "cropName", "district", "pricePerUnit", "priceUnit", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Crop availability alerts, price alerts, and enquiry notifications scoped to user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["alert", "enquiry", "verification", "price_alert"] },
+        "relatedId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "senderId", "title", "body", "type", "read", "createdAt", "updatedAt"]
+    },
+    "ListingReport": {
+      "title": "ListingReport",
+      "description": "Moderation report for suspicious or inaccurate crop listings",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string" },
+        "listingCropName": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "dismissed"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "listingCropName", "reporterId", "reporterName", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "MarketPrices": {
+      "title": "MarketPrices",
+      "description": "Official government or clearly labeled sample reference agricultural mandi price record",
+      "type": "object",
+      "properties": {
+        "cropName": { "type": "string" },
+        "variety": { "type": "string" },
+        "state": { "type": "string" },
+        "district": { "type": "string" },
+        "mandi": { "type": "string" },
+        "minPricePerQuintal": { "type": "number" },
+        "maxPricePerQuintal": { "type": "number" },
+        "modalPricePerQuintal": { "type": "number" },
+        "priceUnit": { "type": "string" },
+        "recordedDate": { "type": "string" },
+        "arrivalTonnes": { "type": "number" },
+        "source": { "type": "string" },
+        "scope": { "type": "string", "enum": ["reference", "official"] },
+        "sampleData": { "type": "boolean" },
+        "fetchedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cropName", "variety", "mandi", "district", "minPricePerQuintal", "maxPricePerQuintal", "modalPricePerQuintal", "source", "recordedDate", "scope", "createdAt", "updatedAt"]
+    },
+    "PricePredictions": {
+      "title": "PricePredictions",
+      "description": "Validated statistical forecast output for commodity and location",
+      "type": "object",
+      "properties": {
+        "commodityName": { "type": "string" },
+        "location": { "type": "string" },
+        "state": { "type": "string" },
+        "district": { "type": "string" },
+        "targetDate": { "type": "string" },
+        "predictedMinimum": { "type": "number" },
+        "predictedMaximum": { "type": "number" },
+        "predictedModal": { "type": "number" },
+        "priceUnit": { "type": "string" },
+        "confidenceLevel": { "type": "string", "enum": ["High", "Medium", "Low", "Insufficient Data"] },
+        "modelVersion": { "type": "string" },
+        "factorsSummary": { "type": "string" },
+        "dataPointsUsed": { "type": "integer" },
+        "scope": { "type": "string", "enum": ["forecast"] },
+        "generatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commodityName", "location", "targetDate", "predictedMinimum", "predictedMaximum", "confidenceLevel", "modelVersion", "scope", "generatedAt"]
+    },
+    "PriceAlerts": {
+      "title": "PriceAlerts",
+      "description": "User-owned market price alert subscription",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "commodityName": { "type": "string" },
+        "state": { "type": "string" },
+        "district": { "type": "string" },
+        "targetPrice": { "type": "number" },
+        "priceUnit": { "type": "string", "enum": ["kg", "quintal", "tonne"] },
+        "alertCondition": { "type": "string", "enum": ["ABOVE_TARGET", "BELOW_TARGET", "PRICE_INCREASE", "PRICE_DECREASE", "NEW_DATA"] },
+        "notificationEnabled": { "type": "boolean" },
+        "lastNotifiedDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "commodityName", "targetPrice", "alertCondition", "notificationEnabled", "createdAt", "updatedAt"]
+    },
+    "PriceSyncLogs": {
+      "title": "PriceSyncLogs",
+      "description": "Government data source synchronization logs and health telemetry",
+      "type": "object",
+      "properties": {
+        "sourceName": { "type": "string" },
+        "syncStatus": { "type": "string", "enum": ["SUCCESS", "PARTIAL", "FAILED", "KEY_MISSING"] },
+        "recordsRetrieved": { "type": "integer" },
+        "duplicatesSkipped": { "type": "integer" },
+        "lastSyncTime": { "type": "string", "format": "date-time" },
+        "errorMessage": { "type": "string" },
+        "scope": { "type": "string", "enum": ["sync_log"] }
+      },
+      "required": ["sourceName", "syncStatus", "recordsRetrieved", "lastSyncTime", "scope"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account and PII profile"
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII profile directory"
+    },
+    "/crop_listings/{listingId}": {
+      "schema": { "$ref": "#/entities/CropListing" },
+      "description": "Marketplace crop listings"
+    },
+    "/buyer_requirements/{reqId}": {
+      "schema": { "$ref": "#/entities/BuyerRequirement" },
+      "description": "Buyer crop demand posts"
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Buyer-to-seller enquiries and approved contact sharing"
+    },
+    "/users/{userId}/saved_listings/{listingId}": {
+      "schema": { "$ref": "#/entities/SavedListing" },
+      "description": "User saved crop bookmarks"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User crop availability alerts, price alerts, and enquiry notifications"
+    },
+    "/users/{userId}/price_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/PriceAlerts" },
+      "description": "User-scoped market price alert rules"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ListingReport" },
+      "description": "Reported listings for admin moderation"
+    },
+    "/market_prices/{priceId}": {
+      "schema": { "$ref": "#/entities/MarketPrices" },
+      "description": "Official and reference market price records with explicit source and date"
+    },
+    "/price_predictions/{predictionId}": {
+      "schema": { "$ref": "#/entities/PricePredictions" },
+      "description": "Validated statistical commodity price forecasts"
+    },
+    "/price_sync_logs/{logId}": {
+      "schema": { "$ref": "#/entities/PriceSyncLogs" },
+      "description": "Government market API synchronization logs"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">FarmLink</string>
+    <string name="tagline">Connecting Sellers Directly With Buyers</string>
+    <string name="hero_title">Sell Your Crops Directly. Find the Right Buyers.</string>
+    <string name="hero_subtitle">Transparent seller-to-buyer discovery with verified profiles, multi-language voice search, smart crop matching, and AI Market Live Price intelligence.</string>
+    <string name="role_farmer_cta">I\'m a Seller – Sell My Crops</string>
+    <string name="role_buyer_cta">I\'m a Buyer – Find Crops</string>
+    <string name="sign_in_google">Sign in with Google</string>
+</resources>

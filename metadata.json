@@ -1,0 +1,6 @@
+{
+  "name": "FarmLink",
+  "description": "Agricultural marketplace connecting sellers directly with buyers with smart crop matching, multilingual voice search, and AI Market Live Price intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
